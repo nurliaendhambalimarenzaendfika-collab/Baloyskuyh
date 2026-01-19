@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<button onclick="kirimWA()">Bagikan Lokasi</button>
+
+<script>
+function kirimWA() {
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const pesan = "Lokasi saya: https://maps.google.com/?q=" + lat + "," + lon;
+      window.location.href =
+        "https://api.whatsapp.com/send?text=" + encodeURIComponent(pesan);
+    },
+    function() {
+      alert("Izin lokasi ditolak");
+    }
+  );
+}
+</script>
+
+</body>
+</html>
